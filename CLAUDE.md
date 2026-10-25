@@ -313,13 +313,15 @@ active → color: #5b3fcf; border-bottom: 2px solid #5b3fcf;
 hover → color: #5b3fcf;
 ```
 
-Nav items (all pages, same order): What I do · How I work · Speaking · Writing · FAQ · [Discuss an engagement]
+Nav items (all pages, same order): What I do · Services · Speaking · Writing · FAQ · [Discuss an engagement]
 
-Targets: What I do → `/#what-i-do`, How I work → `/#how-i-work`, Speaking → `/speaking`,
+Targets: What I do → `/#what-i-do`, Services → `/services`, Speaking → `/speaking`,
 Writing → `/#writing`, FAQ → the page's own `#faq`. The nav button is the short form of the
 site-wide primary CTA "Discuss a strategic engagement" and links to the contact form; phones
 show "Get in touch". Old homepage anchors (`#positioning`, `#perspective`, `#domains`,
 `#credentials`, `#tedx`, `#perspectives`) are kept as `.anchor` aliases so older links still land.
+"Services" replaced "How I work" in the nav on 2026-10-25; the homepage `#how-i-work` section and the
+hero button "See how I work" are unchanged. The current page's link carries `aria-current="page"` (purple).
 
 Markup: `.nav__inner` holds the wordmark and a `.nav__right` flex row containing
 `<nav><ul class="nav__links" id="primary-nav">`, the CTA `<a class="btn btn--ghost nav__cta-btn">`
@@ -447,7 +449,8 @@ Home (homepage v2, 2026-10-18; sections alternate white / off-white, CTA dark)
   └── 3 From marketing activity to business value (#what-i-do): Value Map as 3 text blocks
         (Perception · Trust · Outcome, with signals) · link to /future-cmo
   └── 4 How I work (#how-i-work): Fractional CMO offer + Benny Willen quote · 90-day steps
-        (2×2) · focused engagements with Matt Wilkinson quote under the diagnostic
+        (2×2) · focused engagements with Matt Wilkinson quote under the diagnostic ·
+        arrow link "See all services in detail" → /services
   └── 5 When I'm not the right partner (#fit): dotted rows
   └── 6 Why work with me (#why-me): 6 reasons (2-col) · client cases as cards
         (Situation · What I did · Result) · Ayu Sutarga and Yvan Van Campenhout quotes
@@ -469,6 +472,29 @@ colour, never bold. Headings use `text-wrap: balance`.
       moderation engagements (3 groups) → Formats (4 cards) → Practical booking
       information (facts table) → Speaker kit (3 bios + photo downloads) →
       Dark CTA → FAQ
+
+/services → Services page (2026-10-25; white → off-white alternating, dark start band)
+      Hero (text only, no photo): eyebrow · H1 · lede · [Discuss a strategic engagement]
+      [Compare the four options] → Overview (#overview): 2 lead cards (Fractional CMO,
+      Strategic advisory) above 2 compact focused cards (Diagnostic, Workshops) · one line
+      linking the Perception · Trust · Outcome blocks on /#what-i-do →
+      Fractional CMO (#fractional-cmo): lede · who it is for / responsibilities (2-col) ·
+      90-day steps · what you can expect · Cloudalize and BioKissed proof cards · Benny and
+      Ayu quotes · [Discuss a Fractional CMO engagement] →
+      Strategic advisory (#advisory): lede · who / questions (2-col) · what you can expect ·
+      BC Square and book basis (purple rule) · [Discuss an advisory engagement] →
+      Focused engagements (#focused): #ai-visibility-diagnostic (approved wording, Matt
+      quote, link to /ai-visibility) and #workshops (formats, link to /speaking) side by side →
+      How a collaboration starts (dark, #contact): 3 numbered cards + CTA buttons →
+      FAQ (#faq, 5 questions, no FAQPage markup)
+      Patterns (page-level classes in services.html, built from existing tokens):
+      `.svc-card--lead` (white, shadow-2) vs `.svc-card--focused` (surface, no shadow),
+      `.svc-split`, `.svc-list` (purple dot; `--check` = outlined dot), `.proof` (compact case
+      card: client · role and period · what I did · result), `.focus` (off-white panel),
+      `.start-steps` (dark-section cards). JSON-LD: WebPage, BreadcrumbList and four Service
+      nodes with provider `#person`; no Offer prices, no FAQPage, no Event.
+      Reserved: Benny Willen video (Cloudalize) under the Fractional CMO quotes, only once
+      the footage is supplied (video facade + VideoObject).
 
 Work     → 2-col grid of project cards
 About    → 2-col: avatar/badge + bio/expertise badges
